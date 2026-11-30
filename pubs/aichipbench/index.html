@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AIChipBench | Jichen Feng</title>
+    <meta name="description" content="AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design. Guangyuan Wang, Chengran Li, Minchen Luo, Jichen Feng, Mengdi Wang, and Yifan Zhang. arXiv:2611.33093 (2026).">
+    <link rel="canonical" href="https://jichen-feng.com/pubs/aichipbench/">
+    <link rel="stylesheet" type="text/css" href="../../style.css?v=9">
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" type="text/css">
+  </head>
+
+  <body>
+    <table class="container">
+      <tr>
+        <td style="padding: 20px;">
+          <div class="backlink">
+            <a href="../../#aichipbench">← Back to homepage</a>
+          </div>
+
+          <heading>AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design</heading>
+          <p>
+            <strong>Authors:</strong> Guangyuan Wang, Chengran Li, Minchen Luo, <strong>Jichen Feng</strong>, Mengdi Wang, Yifan Zhang<br>
+            <strong>Venue:</strong> <em>arXiv preprint arXiv:2611.33093</em> (2026)
+          </p>
+
+          <p class="pub-links">
+            <a href="https://arxiv.org/pdf/2611.33093">PDF</a> |
+            <a href="https://arxiv.org/abs/2611.33093">arXiv</a> |
+            <a href="https://frontiereval.github.io/AIChipBench/">Project</a> |
+            <a href="https://github.com/frontiereval/AIChipBench">GitHub</a> |
+            <a href="https://doi.org/10.48550/arXiv.2611.33093">DOI</a>
+          </p>
+
+          <a href="../../assets/pubs/aichipbench/overview.svg" aria-label="View the full-size AIChipBench workflow">
+            <img class="teaser" src="../../assets/pubs/aichipbench/overview.svg" alt="AIChipBench workflow from task inputs and an agent's edit-and-test loop to frozen RTL, isolated evaluation, and results">
+          </a>
+          <p class="small-muted">Workflow figure from the <a href="https://github.com/frontiereval/AIChipBench" style="font-size: inherit;">official AIChipBench project</a>, reproduced without changes under the <a href="../../assets/pubs/aichipbench/LICENSE.txt" style="font-size: inherit;">Apache License 2.0</a>.</p>
+
+          <heading>Overview</heading>
+          <p>AIChipBench studies whether coding agents can produce reliable hardware implementations of quantized language-model decoders. Its correctness track requires synthesizable RTL that matches an integer reference for token outputs and persistent state. A second track starts with a correct accelerator and asks agents to improve throughput while keeping area nearly unchanged. The benchmark separates development tests from final evaluation on unseen token sequences, reset behavior, memory stalls, and synthesis.</p>
+          <p>The study spans 9,136 attempts by four coding agents. Feedback identifying where stored state first diverges substantially improves debugging. The results also show why passing development tests is insufficient and why optimization must preserve correctness throughout the decoding process.</p>
+
+          <heading>Citation</heading>
+          <div class="citation-block">
+            <pre>@misc{wang2026aichipbench,
+  title        = {AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design},
+  author       = {Wang, Guangyuan and Li, Chengran and Luo, Minchen and Feng, Jichen and Wang, Mengdi and Zhang, Yifan},
+  year         = {2026},
+  eprint       = {2611.33093},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CL},
+  url          = {https://arxiv.org/abs/2611.33093}
+}</pre>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

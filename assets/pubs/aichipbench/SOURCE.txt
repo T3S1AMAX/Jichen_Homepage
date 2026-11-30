@@ -1,0 +1,7 @@
+overview.svg is reproduced without modification from:
+https://github.com/frontiereval/AIChipBench/blob/858bf081cea9eb851b812bcad463b2cd6d3ec9b9/assets/overview.svg
+
+Source project: AIChipBench, https://frontiereval.github.io/AIChipBench/
+Upstream commit: 858bf081cea9eb851b812bcad463b2cd6d3ec9b9
+Retrieved: November 30, 2026
+License: Apache License 2.0; see LICENSE.txt, copied from the same commit.
