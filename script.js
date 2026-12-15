@@ -1,81 +1,229 @@
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".abstract, .bibtex").forEach((el) => {
-    el.classList.remove("open");
-    el.style.height = "0px";
-    el.style.overflow = "hidden";
-    el.addEventListener("transitionend", (event) => {
-      if (event.propertyName !== "height") return;
-      if (el.classList.contains("open")) {
-        el.style.height = "auto";
+(() => {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('#site-nav');
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', e => {
+    const wasOpen = nav.classList.contains('open');
+    setMenu(!wasOpen);
+    if (!wasOpen && !e.detail) nav.querySelector('a').focus();
+  });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let active = null;
+
+  function initControls() {
+    const papers = document.querySelector('.papers');
+    if (!papers) return;
+    const list = [...papers.querySelectorAll('.paper')];
+    const controls = document.querySelector('.controls');
+    controls.hidden = false;
+    function select(group, value) {
+      controls.querySelectorAll('[data-' + group + ']').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset[group] === value));
+      });
+    }
+    function filter(value) {
+      active?.reset();
+      select('filter', value);
+      for (const article of list) article.hidden = value !== 'all' && article.dataset.topic !== value;
+      const n = list.filter(article => !article.hidden).length;
+      document.querySelector('.count').textContent = String(n).padStart(2, '0');
+    }
+    controls.addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      const { filter: topic, view } = button.dataset;
+      if (topic) filter(topic);
+      if (view) {
+        active?.reset();
+        select('view', view);
+        papers.dataset.layout = view;
       }
     });
-  });
-
-  document.querySelectorAll(".image-with-placeholder").forEach((container) => {
-    const img = container.querySelector("img");
-    const placeholder = container.querySelector(".asset-placeholder");
-    if (!img || !placeholder) return;
-
-    const showImage = () => {
-      img.hidden = false;
-      placeholder.hidden = true;
-    };
-
-    const showPlaceholder = () => {
-      img.hidden = true;
-      placeholder.hidden = false;
-    };
-
-    if (img.complete) {
-      if (img.naturalWidth > 0) {
-        showImage();
-      } else {
-        showPlaceholder();
+    window.addEventListener('hashchange', () => {
+      const paper = document.getElementById(location.hash.slice(1));
+      if (paper?.matches('.paper[hidden]')) {
+        filter('all');
+        paper.scrollIntoView();
       }
-      return;
-    }
-
-    img.addEventListener("load", showImage, { once: true });
-    img.addEventListener("error", showPlaceholder, { once: true });
-  });
-
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-toggle]");
-    if (!link) return;
-    event.preventDefault();
-    toggleDisplay(link.dataset.toggle);
-  });
-});
-
-function toggleDisplay(elementId) {
-  const el = document.getElementById(elementId);
-  if (!el) return;
-  const isOpen = el.classList.contains("open");
-
-  if (isOpen) {
-    // Collapse with animation
-    if (el.style.height === "auto") {
-      el.style.height = el.scrollHeight + "px";
-    }
-    requestAnimationFrame(() => {
-      el.classList.remove("open");
-      el.style.height = "0px";
     });
-    return;
+    for (const button of document.querySelectorAll('[data-dialog]')) {
+      const dialog = document.getElementById(button.dataset.dialog);
+      button.addEventListener('click', () => {
+        active?.reset();
+        dialog.showModal();
+      });
+      dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    }
+  }
+  initControls();
+
+  for (const button of document.querySelectorAll('.copy')) {
+    button.addEventListener('click', async () => {
+      const code = button.parentElement.querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = 'Text selected — copy manually';
+      }
+      setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2400);
+    });
   }
 
-  // Expand with animation
-  el.classList.add("open");
-  el.style.height = "0px";
-  requestAnimationFrame(() => {
-    el.style.height = el.scrollHeight + "px";
+  if (typeof ResearchArt === 'undefined') return;
+  const art = ResearchArt;
+  function prepare(canvas, w, h, draw) {
+    const c = canvas.getContext('2d');
+    if (!c) return null;
+    let time = 0;
+    function render(t) {
+      time = t;
+      c.clearRect(0, 0, w, h);
+      draw(c, t);
+    }
+    function fit() {
+      const cssWidth = canvas.getBoundingClientRect().width;
+      if (!cssWidth) return;
+      const width = Math.round(cssWidth * Math.min(Math.max(window.devicePixelRatio || 1, 2), 2.5));
+      canvas.width = width;
+      canvas.height = Math.round(width * h / w);
+      c.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+      c.lineJoin = c.lineCap = 'round';
+      render(time);
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas);
+    else window.addEventListener('resize', fit);
+    fit();
+    return render;
+  }
+  const cover = document.getElementById('cover');
+  if (cover) prepare(cover, 600, 400, art.cover);
+
+  // A single stationary paper texture, never regenerated by the animation loop.
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 128;
+  const material = tile.getContext('2d');
+  if (material) {
+    const pixels = material.createImageData(128, 128);
+    let seed = 9701;
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = seed >>> 24;
+      pixels.data[i + 3] = 255;
+    }
+    material.putImageData(pixels, 0, 0);
+    document.documentElement.style.setProperty('--grain', 'url(' + tile.toDataURL() + ')');
+  }
+
+  const visible = window.IntersectionObserver && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === active?.button && !entry.isIntersecting) active.reset();
+    }
   });
-}
+  document.addEventListener('visibilitychange', () => { if (document.hidden) active?.reset(); });
+  reduce.addEventListener('change', () => active?.reset());
 
-function toggleAbstract(pubId) {
-  toggleDisplay("abs-" + pubId);
-}
-
-function toggleBibtex(pubId) {
-  toggleDisplay("bib-" + pubId);
-}
+  function install(button) {
+    const scene = art.scenes[button.dataset.scene];
+    if (!scene) return;
+    const article = button.closest('.paper, .motion');
+    const label = button.getAttribute('aria-label');
+    const caption = button.querySelector('.stage-label');
+    const progress = button.querySelector('.progress');
+    const canvas = button.querySelector('canvas');
+    const draw = prepare(canvas, 480, 300, scene.draw);
+    if (!draw) return;
+    button.disabled = false;
+    const state = { button, reset };
+    const duration = scene.seconds * 1000;
+    let frame = 0, elapsed = 0, start = 0, last = 0, paused = false;
+    let hovered = false, focused = false;
+    function tick(now) {
+      // The illustrations are ink drawings. A 30 fps budget is sufficient even on high-DPI displays.
+      if (now - last >= 32) {
+        last = now;
+        elapsed = (now - start) % duration;
+        const u = Math.max(0, elapsed / duration);
+        draw(u);
+        const text = scene.captions[Math.floor(u * scene.captions.length)];
+        if (caption.textContent !== text) caption.textContent = text;
+        progress.style.transform = 'scaleX(' + u + ')';
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (frame || document.querySelector('dialog[open]')) return;
+      if (active !== state) active?.reset();
+      active = state;
+      paused = false;
+      start = performance.now() - elapsed;
+      last = -Infinity;
+      button.classList.add('playing', 'started');
+      button.setAttribute('aria-label', label.replace(/^Play/, 'Pause'));
+      tick(performance.now());
+    }
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      paused = true;
+      button.classList.remove('playing');
+      button.setAttribute('aria-label', label);
+    }
+    function reset() {
+      if (active !== state) return;
+      pause();
+      elapsed = 0;
+      active = null;
+      paused = false;
+      button.classList.remove('started');
+      progress.style.transform = '';
+      draw(0);
+    }
+    article.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch' || reduce.matches) return;
+      hovered = true;
+      if (!paused) play();
+    });
+    article.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'touch') return;
+      hovered = false;
+      if (!focused) reset();
+    });
+    article.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible') && !event.target.closest('dialog') && !reduce.matches) {
+        focused = true;
+        if (!paused) play();
+      }
+    });
+    article.addEventListener('focusout', event => {
+      if (article.contains(event.relatedTarget)) return;
+      focused = false;
+      if (!hovered) reset();
+    });
+    button.addEventListener('click', () => { if (frame) pause(); else play(); });
+    visible?.observe(button);
+  }
+  document.querySelectorAll('.art').forEach(install);
+})();

@@ -1,47 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Interactive Benchmarks | Jichen Feng</title>
-    <link rel="stylesheet" type="text/css" href="../../style.css?v=4">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" type="text/css">
-    <script src="../../script.js"></script>
-  </head>
-
-  <body>
-    <table class="container">
-      <tr>
-        <td style="padding: 20px;">
-          <div class="backlink">
-            <a href="../../">← Back to homepage</a>
-          </div>
-
-          <heading>Interactive Benchmarks</heading>
-          <p>
-            <strong>Authors:</strong> Baoqing Yue, Zihan Zhu, Yifan Zhang, Jichen Feng, Hufei Yang, Mengdi Wang<br>
-            <strong>Venue:</strong> <em>arXiv preprint arXiv:2603.04737</em> (2026)
-          </p>
-
-          <p class="pub-links">
-            <a href="https://arxiv.org/pdf/2603.04737.pdf">PDF</a> |
-            <a href="https://arxiv.org/abs/2603.04737">arXiv</a> |
-            <a href="https://interactivebench.github.io/InteractiveBench/">Project</a> |
-            <a href="https://github.com/interactivebench/InteractiveBench">Code</a> |
-            <a href="https://doi.org/10.48550/arXiv.2603.04737">DOI</a>
-          </p>
-
-          <div class="image-with-placeholder">
-            <img class="teaser" src="../../assets/pubs/interactive-benchmarks/teaser.png" alt="Teaser image for Interactive Benchmarks">
-            <div class="asset-placeholder teaser-placeholder" hidden>Interactive Benchmarks</div>
-          </div>
-
-          <heading>Overview</heading>
-          <p>Interactive Benchmarks proposes evaluating model intelligence through constrained interaction instead of relying only on saturated static benchmarks. The framework measures how well a model actively acquires information under a budget, and instantiates that idea in two settings: Interactive Proofs, where models query a judge to solve logic and mathematics tasks, and Interactive Games, where models reason strategically to optimize long-horizon utility.</p>
-
-          <heading>Citation</heading>
-          <div class="citation-block">
-            <pre>@misc{yue2026interactivebenchmarks,
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Benchmarks | Jichen Feng</title>
+  <meta name="description" content="Interactive Benchmarks — Baoqing Yue, Zihan Zhu, Yifan Zhang, Jichen Feng, Hufei Yang, Mengdi Wang. arXiv preprint arXiv:2603.04737.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="canonical" href="https://jichen-feng.com/pubs/interactive-benchmarks/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/orbital.svg">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/sourceserif4.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/dmsans.woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=10">
+  <script defer src="../../figures.js?v=1"></script>
+  <script defer src="../../script.js?v=4"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand" href="../../" aria-label="Jichen Feng home"><img src="../../assets/orbital.svg" width="39" height="39" alt=""><span>Jichen Feng</span></a>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../../#publications">Publications</a>
+      <a href="../../#software">Software</a>
+      <a href="../../#news">News</a>
+      <a href="../../#talks">Talks</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a class="cv-link" href="../../cv/cv.pdf" title="Curriculum vitae">CV <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+    <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+  <article>
+    <div class="reader-head">
+      <a class="back" href="../../#interactive-benchmarks">← Publications</a>
+      <div class="meta"><a href="https://arxiv.org/abs/2603.04737">arXiv</a> <span>/</span> Mar 2026</div>
+      <h1>Interactive Benchmarks</h1>
+      <p class="reader-byline">Baoqing Yue, Zihan Zhu, Yifan Zhang, <strong>Jichen Feng</strong>, Hufei Yang, Mengdi Wang</p>
+      <p class="reader-venue">arXiv preprint arXiv:2603.04737</p>
+      <div class="paper-actions">
+        <a href="https://arxiv.org/pdf/2603.04737.pdf">PDF<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://arxiv.org/abs/2603.04737">arXiv<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://interactivebench.github.io/InteractiveBench/">Project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://github.com/interactivebench/InteractiveBench">GitHub<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://doi.org/10.48550/arXiv.2603.04737">DOI<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+      </div>
+    </div>
+    <figure class="motion">
+      <button type="button" class="art questions" data-scene="questions" aria-label="Play animation for Interactive Benchmarks" aria-describedby="desc-questions" disabled>
+        <img class="fallback" src="../../assets/pubs/interactive-benchmarks/teaser.png" alt="" loading="lazy">
+        <canvas aria-hidden="true" width="720" height="450"></canvas>
+        <span id="desc-questions" class="sr-only">A sequence of yes or no questions narrows a field of possibilities under a fixed query budget.</span>
+        <span class="stage-label" aria-hidden="true"></span>
+        <span class="play-icon" aria-hidden="true"></span>
+        <span class="progress" aria-hidden="true"></span>
+      </button>
+      <figcaption><span class="meta">Illustration</span> A sequence of yes or no questions narrows a field of possibilities under a fixed query budget.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Overview</h2>
+      <p>Interactive Benchmarks proposes evaluating model intelligence through constrained interaction instead of relying only on saturated static benchmarks. The framework measures how well a model actively acquires information under a budget, and instantiates that idea in two settings: Interactive Proofs, where models query a judge to solve logic and mathematics tasks, and Interactive Games, where models reason strategically to optimize long-horizon utility.</p>
+      <h2>Figures</h2>
+      <img alt="Teaser image for Interactive Benchmarks" class="teaser" loading="lazy" src="../../assets/pubs/interactive-benchmarks/teaser.png"/>
+      <h2 id="citation">Citation</h2>
+      <div class="citation">
+        <button class="copy" type="button">Copy BibTeX</button>
+        <pre><code>@misc{yue2026interactivebenchmarks,
   title        = {Interactive Benchmarks},
   author       = {Yue, Baoqing and Zhu, Zihan and Zhang, Yifan and Feng, Jichen and Yang, Hufei and Wang, Mengdi},
   year         = {2026},
@@ -49,10 +73,18 @@
   archivePrefix= {arXiv},
   primaryClass = {cs.AI},
   url          = {https://arxiv.org/abs/2603.04737}
-}</pre>
-          </div>
-        </td>
-      </tr>
-    </table>
-  </body>
+}</code></pre>
+      </div>
+    </div>
+  </article>
+  <a class="next-paper" href="../nuclear-angular-momentum/">
+    <span class="meta">Next paper</span>
+    <span>Vibrational angular momentum generation in thermally driven chiral systems →</span>
+  </a>
+</main>
+<footer class="wrap footer">
+  <span>© Jichen Feng</span>
+  <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+</footer>
+</body>
 </html>

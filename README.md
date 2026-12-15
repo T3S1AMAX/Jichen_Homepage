@@ -21,9 +21,11 @@ npx serve .
 
 ## Update content
 
-- Replace `assets/profile.png` with your own photo (keep the filename).
-- Replace placeholder images in `assets/pubs/<paper>/` with real teaser/figures (keep filenames).
-- Edit `index.html` and `pubs/*/index.html` for text.
+- Edit `index.html` and the corresponding `pubs/<paper>/index.html` together. Keep the publication title, byline, links, BibTeX, and News entry in sync. The News title links to the local page and the identifier links to the journal or arXiv.
+- The displayed portrait and MathCode image are `assets/profile-840.webp` and `assets/mathcode-demo-1320.webp`. Keep the PNG originals as source files.
+- Store original figures and their credits in `assets/pubs/<paper>/`. The paper pages retain the original figures below the illustrative animations.
+- For each new paper, add a drawing and captions to `figures.js`, a matching background in `style.css`, and the same `data-scene` key and text alternative on the index and detail pages. Each drawing uses a 480 by 300 canvas with a time parameter from 0 to 1. The first frame is also the still image.
+- Update the publication count, the next-paper links, and the sitemap. Check the grid, list, topic filters, hover playback, touch playback, and keyboard navigation.
 
 The CV is at `cv/cv.pdf` (replace with your latest).
 Before publishing a replacement, check `pdfinfo cv/cv.pdf`: its embedded Title
@@ -77,5 +79,5 @@ a successful deployment does not mean the old search title has disappeared.
 
 ## Notes
 
-- This site uses only `index.html`, `style.css`, `script.js`, and static assets.
-- Publication “abstract” and “bibtex” toggles are implemented in `script.js`.
+- The illustrations run locally in Canvas 2D. `script.js` controls playback, topic filters, layouts, and citation dialogs. No animation loop runs while the illustrations are idle. Reduced-motion mode requires an explicit play action.
+- The site serves Source Serif 4, DM Sans, and IBM Plex Mono locally. Their Open Font Licenses are included under `assets/fonts/`.

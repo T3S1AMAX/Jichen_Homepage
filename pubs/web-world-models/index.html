@@ -1,45 +1,74 @@
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Web World Models | Jichen Feng</title>
-        <link rel="stylesheet" type="text/css" href="../../style.css?v=4">
-        <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" type="text/css">
-      </head>
-
-      <body>
-        <table class="container">
-          <tr>
-            <td style="padding: 20px;">
-              <div class="backlink">
-                <a href="../../">← Back to homepage</a>
-              </div>
-
-              <heading>Web World Models</heading>
-              <p>
-                <strong>Authors:</strong> Jichen Feng, Yifan Zhang, Chenggong Zhang, Yifu Lu, Shilong Liu, Mengdi Wang<br>
-                <strong>Venue:</strong> <em>arXiv preprint arXiv:2512.23676</em> (2025)
-              </p>
-
-              <p class="pub-links">
-                <a href="https://arxiv.org/pdf/2512.23676.pdf">PDF</a> | <a href="https://arxiv.org/abs/2512.23676">arXiv</a> | <a href="https://princeton-ai2-lab.github.io/Web-World-Models/">Project</a> | <a href="https://github.com/Princeton-AI2-Lab/Web-World-Models">Code</a>
-              </p>
-
-              <img class="teaser" src="../../assets/pubs/web-world-models/teaser.png" alt="Teaser image for Web World Models">
-
-              <heading>Overview</heading>
-              <p>We propose Web World Models (WWMs): persistent, open-ended environments where the world state and rules (“physics”) live in ordinary web code, while large language models generate narrative context and high-level actions. We implement several WWMs on a realistic web stack (e.g., an infinite travel atlas grounded in real geography, procedural galaxy explorers, encyclopedic/narrative worlds, and game-like simulations) and distill practical design principles for making worlds both controllable and scalable.</p>
-
-	              <heading>Images</heading>
-	              <img class="figure" src="../../assets/pubs/web-world-models/fig1.png" alt="Figure 1">
-	              <p class="small-muted"><strong>Fig. 1:</strong> <strong>Left:</strong> Traditional Web Frameworks fix context in databases, limiting scalability. <strong>Center:</strong> The Web World Model (Ours) decouples logic from content, generating unlimited context via LLMs upon a code-based physics layer without heavy data storage. <strong>Right:</strong> Fully generative world models can produce unlimited context and rich video/3D content, but when the world is constructed primarily through generation, it is harder to maintain a fixed, deterministic global framework, reducing controllability.</p>
-	              <img class="figure" src="../../assets/pubs/web-world-models/fig2.png" alt="Figure 2">
-	              <p class="small-muted"><strong>Fig. 2:</strong> Neural-symbolic architecture of <em>AI Alchemy</em>. A React+Canvas user interface (toolbar and natural-language Creator Console) injects user-defined materials into a symbolic cellular-automata “falling-sand” simulator. Upon particle collisions, the engine applies existing reaction rules when available; otherwise, it queries an LLM (Gemini Flash) to synthesize a schema-constrained reaction outcome, which is cached and immediately integrated into the update loop. An optional AI Supervisor monitors the canvas and guides/perturbs the system, enabling controlled emergent behavior in a self-expanding sandbox.</p>
-
-	              <heading>Citation</heading>
-	              <div class="citation-block">
-	                <pre>@misc{feng2025webworldmodels,
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web World Models | Jichen Feng</title>
+  <meta name="description" content="Web World Models — Jichen Feng, Yifan Zhang, Chenggong Zhang, Yifu Lu, Shilong Liu, Mengdi Wang. arXiv preprint arXiv:2512.23676.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="canonical" href="https://jichen-feng.com/pubs/web-world-models/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/orbital.svg">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/sourceserif4.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/dmsans.woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=10">
+  <script defer src="../../figures.js?v=1"></script>
+  <script defer src="../../script.js?v=4"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand" href="../../" aria-label="Jichen Feng home"><img src="../../assets/orbital.svg" width="39" height="39" alt=""><span>Jichen Feng</span></a>
+    <nav id="site-nav" aria-label="Main">
+      <a href="../../#publications">Publications</a>
+      <a href="../../#software">Software</a>
+      <a href="../../#news">News</a>
+      <a href="../../#talks">Talks</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a class="cv-link" href="../../cv/cv.pdf" title="Curriculum vitae">CV <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+    <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+  <article>
+    <div class="reader-head">
+      <a class="back" href="../../#web-world-models">← Publications</a>
+      <div class="meta"><a href="https://arxiv.org/abs/2512.23676">arXiv</a> <span>/</span> Dec 2025</div>
+      <h1>Web World Models</h1>
+      <p class="reader-byline"><strong>Jichen Feng</strong>, Yifan Zhang, Chenggong Zhang, Yifu Lu, Shilong Liu, Mengdi Wang</p>
+      <p class="reader-venue">arXiv preprint arXiv:2512.23676</p>
+      <div class="paper-actions">
+        <a href="https://arxiv.org/pdf/2512.23676.pdf">PDF<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://arxiv.org/abs/2512.23676">arXiv<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://princeton-ai2-lab.github.io/Web-World-Models/">Project<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+        <a href="https://github.com/Princeton-AI2-Lab/Web-World-Models">GitHub<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg></a>
+      </div>
+    </div>
+    <figure class="motion">
+      <button type="button" class="art world" data-scene="world" aria-label="Play animation for Web World Models" aria-describedby="desc-world" disabled>
+        <img class="fallback" src="../../assets/pubs/web-world-models/teaser.png" alt="" loading="lazy">
+        <canvas aria-hidden="true" width="720" height="450"></canvas>
+        <span id="desc-world" class="sr-only">A traveler explores a generated landscape, then returns to the same landmarks under rules stored in code.</span>
+        <span class="stage-label" aria-hidden="true"></span>
+        <span class="play-icon" aria-hidden="true"></span>
+        <span class="progress" aria-hidden="true"></span>
+      </button>
+      <figcaption><span class="meta">Illustration</span> A traveler explores a generated landscape, then returns to the same landmarks under rules stored in code.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Overview</h2>
+      <p>We propose Web World Models (WWMs): persistent, open-ended environments where the world state and rules (“physics”) live in ordinary web code, while large language models generate narrative context and high-level actions. We implement several WWMs on a realistic web stack (e.g., an infinite travel atlas grounded in real geography, procedural galaxy explorers, encyclopedic/narrative worlds, and game-like simulations) and distill practical design principles for making worlds both controllable and scalable.</p>
+      <h2>Figures</h2>
+      <img alt="Teaser image for Web World Models" class="teaser" loading="lazy" src="../../assets/pubs/web-world-models/teaser.png"/>
+      <img alt="Figure 1" class="figure" loading="lazy" src="../../assets/pubs/web-world-models/fig1.png"/>
+      <p class="small-muted"><strong>Fig. 1:</strong> <strong>Left:</strong> Traditional Web Frameworks fix context in databases, limiting scalability. <strong>Center:</strong> The Web World Model (Ours) decouples logic from content, generating unlimited context via LLMs upon a code-based physics layer without heavy data storage. <strong>Right:</strong> Fully generative world models can produce unlimited context and rich video/3D content, but when the world is constructed primarily through generation, it is harder to maintain a fixed, deterministic global framework, reducing controllability.</p>
+      <img alt="Figure 2" class="figure" loading="lazy" src="../../assets/pubs/web-world-models/fig2.png"/>
+      <p class="small-muted"><strong>Fig. 2:</strong> Neural-symbolic architecture of <em>AI Alchemy</em>. A React+Canvas user interface (toolbar and natural-language Creator Console) injects user-defined materials into a symbolic cellular-automata “falling-sand” simulator. Upon particle collisions, the engine applies existing reaction rules when available; otherwise, it queries an LLM (Gemini Flash) to synthesize a schema-constrained reaction outcome, which is cached and immediately integrated into the update loop. An optional AI Supervisor monitors the canvas and guides/perturbs the system, enabling controlled emergent behavior in a self-expanding sandbox.</p>
+      <h2 id="citation">Citation</h2>
+      <div class="citation">
+        <button class="copy" type="button">Copy BibTeX</button>
+        <pre><code>@misc{feng2025webworldmodels,
   title        = {Web World Models},
   author       = {Feng, Jichen and Zhang, Yifan and Zhang, Chenggong and Lu, Yifu and Liu, Shilong and Wang, Mengdi},
   year         = {2025},
@@ -47,11 +76,18 @@
   archivePrefix= {arXiv},
   primaryClass = {cs.AI},
   url          = {https://arxiv.org/abs/2512.23676}
-}</pre>
-              </div>
-
-            </td>
-          </tr>
-        </table>
-      </body>
-    </html>
+}</code></pre>
+      </div>
+    </div>
+  </article>
+  <a class="next-paper" href="../rectification-vibrational-energy-transfer/">
+    <span class="meta">Next paper</span>
+    <span>Rectification of Vibrational Energy Transfer in Driven Chiral Molecules →</span>
+  </a>
+</main>
+<footer class="wrap footer">
+  <span>© Jichen Feng</span>
+  <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+</footer>
+</body>
+</html>
